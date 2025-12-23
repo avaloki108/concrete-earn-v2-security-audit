@@ -1,0 +1,50 @@
+1,RequireMutation,src/implementation/ConcreteStandardVaultImpl.sol,99:17,IERC20(asset()).balanceOf(address(this)) >= _lockedAssets(),false
+2,RequireMutation,src/implementation/ConcreteStandardVaultImpl.sol,194:17,receiver != address(0),true
+3,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,200:13,"h.preDeposit(_msgSender(), assets, receiver, totalAssetsBeforeDeposit)",assert(true)
+4,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,205:13,assets > maxAssets,true
+5,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,213:19, + ,*
+6,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,254:19, + ,/
+7,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,279:9,"require(receiver != address(0), InvalidReceiver())",assert(true)
+8,RequireMutation,src/implementation/ConcreteStandardVaultImpl.sol,279:17,receiver != address(0),true
+9,RequireMutation,src/implementation/ConcreteStandardVaultImpl.sol,279:17,receiver != address(0),false
+10,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,294:35,"_executeWithdraw(_msgSender(), receiver, owner, assets, shares) < assets","assets < _executeWithdraw(_msgSender(), receiver, owner, assets, shares)"
+11,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,305:13,h.checkIsValid(HooksLib.POST_WITHDRAW),true
+12,RequireMutation,src/implementation/ConcreteStandardVaultImpl.sol,587:17,bytes(symbol).length > 0,false
+13,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,587:17,bytes(symbol).length > 0,0 > bytes(symbol).length
+14,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,636:21,positiveYield != 0 || loss != 0,false
+15,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,630:29,i < strategiesCounter,strategiesCounter < i
+16,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,630:52,++i,assert(true)
+17,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,649:83, - ,*
+18,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,649:37,$cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield,totalNegativeYield - $cached.cachedTotalAssets + totalPositiveYield
+19,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,649:62, + ,-
+20,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,649:62, + ,%
+21,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,693:88, - ,/
+22,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,693:75,floatingFunds - lockedAssets,lockedAssets - floatingFunds
+23,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,694:13,totalWithdrawableAmount < assets,false
+24,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,706:43, - ,/
+25,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,713:21,withdrawAmount > 0,0 > withdrawAmount
+26,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,737:13,caller != owner,false
+27,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,748:9,CachedVaultStateLib.fetch().cachedTotalAssets -= assets,assert(true)
+28,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,749:9,"_burn(owner, shares)",assert(true)
+29,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,826:77, - ,*
+30,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,826:56, + ,/
+31,DeleteExpressionMutation,src/implementation/ConcreteStandardVaultImpl.sol,856:17,totalPositiveYield += positiveYield,assert(true)
+32,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,852:25,i < strategiesCounter,strategiesCounter < i
+33,IfStatementMutation,src/implementation/ConcreteStandardVaultImpl.sol,876:13,$.strategyData[strategy].status != IConcreteStandardVaultImpl.StrategyStatus.Active,true
+34,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,889:47, - ,+
+35,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,889:47, - ,%
+36,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,917:42, - ,**
+37,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,919:71, / ,%
+38,AssignmentMutation,src/implementation/ConcreteStandardVaultImpl.sol,920:21,(annualFeeAmount * timeElapsed) / (365 days),1
+39,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,920:52, / ,-
+40,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,920:37, * ,-
+41,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,920:37, * ,**
+42,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,925:13,feeAmount > _lastTotalAssets,_lastTotalAssets > feeAmount
+43,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,931:74, - ,%
+44,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,954:49, - ,%
+45,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,954:49, - ,**
+46,SwapArgumentsOperatorMutation,src/implementation/ConcreteStandardVaultImpl.sol,954:36,positiveYield - loss,loss - positiveYield
+47,AssignmentMutation,src/implementation/ConcreteStandardVaultImpl.sol,1017:39,requestedAssets,0
+48,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,1005:52, - ,*
+49,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,1035:68, - ,/
+50,BinaryOpMutation,src/implementation/ConcreteStandardVaultImpl.sol,1051:68, - ,+

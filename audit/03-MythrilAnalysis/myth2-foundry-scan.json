@@ -1,0 +1,2585 @@
+/home/dok/.local/share/pipx/venvs/mythril2/lib/python3.12/site-packages/mythril2/plugin/discovery.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+mythril2.mythril.mythril_disassembler [ERROR]: note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/factory/VaultProxy.sol:10:31
+   |
+10 |     address private immutable _admin;
+   |                               ^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> src/lib/storage/ConcreteStandardVaultImplStorageLib.sol:11:30
+   |
+11 |     bytes32 private constant ConcreteStandardVaultImplStorageLocation =
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+   --> src/lib/ERC20Lib.sol:177:30
+    |
+177 |     bytes32 private constant ERC20StorageLocation = 0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00;
+    |                              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[mixed-case-function]: function names should use mixedCase
+   --> src/lib/ERC20Lib.sol:179:14
+    |
+179 |     function _getERC20Storage() private pure returns (ERC20Upgradeable.ERC20Storage storage $) {
+    |              ^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/mock/MockPredepositVault.sol:18:29
+   |
+18 |     IERC20 public immutable asset;
+   |                             ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/factory/ConcreteFactory.sol:48:14
+   |
+48 |     modifier checkVersion(uint64 version) {
+   |              ^^^^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier checkVersion(uint64 version) {
+           -     require(version > 0 && version <= lastVersion(), InvalidVersion());
+           -     _;
+           - }
+           + modifier checkVersion(uint64 version) {
+           +     _checkVersion(version);
+           +     _;
+           + }
+           + 
+           + function _checkVersion(uint64 version) internal {
+           +     require(version > 0 && version <= lastVersion(), InvalidVersion());
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/periphery/lib/PositionAccountingLib.sol:148:72
+    |
+148 |         PositionAccountingStorageLib.PositionAccountingStorage storage accounting$ =
+    |                                                                        ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/periphery/lib/PositionAccountingLib.sol:176:72
+    |
+176 |         PositionAccountingStorageLib.PositionAccountingStorage storage accounting$ =
+    |                                                                        ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> src/lib/storage/ConcreteCachedVaultStateStorageLib.sol:13:30
+   |
+13 |     bytes32 private constant ConcreteCachedVaultStateStorageLocation =
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AsyncVaultHelperLib.sol:17:13
+   |
+17 |     uint256 epochID;
+   |             ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AsyncVaultHelperLib.sol:18:13
+   |
+18 |     uint256 latestEpochID;
+   |             ^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/periphery/lib/PositionAccountingLib.sol:194:72
+    |
+194 |         PositionAccountingStorageLib.PositionAccountingStorage storage accounting$ =
+    |                                                                        ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/mock/ShareDistributorMock.sol:4:23
+  |
+4 | import {OApp, Origin, MessagingFee} from "@layerzerolabs/oapp-evm/contracts/oapp/OApp.sol";
+  |                       ^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src/periphery/lib/PositionAccountingLib.sol:203:41
+    |
+203 |         uint256 divergence = diff < 0 ? uint256(-diff) : uint256(diff);
+    |                                         ^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src/periphery/lib/PositionAccountingLib.sol:203:58
+    |
+203 |         uint256 divergence = diff < 0 ? uint256(-diff) : uint256(diff);
+    |                                                          ^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test/mock/ShareDistributorMock.sol:85:13
+   |
+85 |             IERC20(targetVault).transfer(user, shares);
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/mock/ShareDistributorMock.sol:105:17
+    |
+105 |                 IERC20(targetVault).transfer(users[i], sharesArray[i]);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/mock/ShareDistributorMock.sol:129:9
+    |
+129 |         IERC20(targetVault).transfer(recipient, amount);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+ --> src/periphery/lib/PredepostVaultOAppStorageLib.sol:6:30
+  |
+6 |     bytes32 private constant PredepostVaultOAppStorageLocation =
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AsyncVaultHelperLib.sol:54:17
+   |
+54 |         uint256 previousEpochID = $.latestEpochID - 1;
+   |                 ^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+ --> src/lib/storage/ConcretePredepositVaultImplStorageLib.sol:6:30
+  |
+6 |     bytes32 private constant ConcretePredepositVaultImplStorageLocation =
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> src/lib/AccessControlLib.sol:15:30
+   |
+15 |     bytes32 private constant AccessControlStorageLocation =
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test/mock/ConcreteERC4626Mock.sol:11:9
+   |
+11 |         IERC20(asset()).transfer(burner, lossAmount);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+ --> src/periphery/lib/BaseStrategyStorageLib.sol:6:30
+  |
+6 |     bytes32 private constant BaseStrategyStorageLocation =
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:112:79
+    |
+112 |     function claimUsersBatch(address asset, address[] calldata users, uint256 epochID, uint8 decimals) public {
+    |                                                                               ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcretePredepositVaultImpl/LayerZeroClaimUnitTest.t.sol:14:9
+   |
+14 | import {IConcreteStandardVaultImpl} from "../../../src/interface/IConcreteStandardVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/invariant/InvariantTestBase.t.sol:4:9
+  |
+4 | import {IConcreteStandardVaultImpl} from "../../src/interface/IConcreteStandardVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/invariant/InvariantTestBase.t.sol:5:9
+  |
+5 | import {IStrategyTemplate} from "../../src/interface/IStrategyTemplate.sol";
+  |         ^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/invariant/InvariantTestBase.t.sol:6:9
+  |
+6 | import {IAllocateModule} from "../../src/interface/IAllocateModule.sol";
+  |         ^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> src/lib/Hooks.sol:28:36
+   |
+28 |         return (uint96(h.flags) & (1 << flagIndex)) != 0;
+   |                                    ^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:156:17
+    |
+156 |         uint256 nextEpochID = currentEpoch + 1;
+    |                 ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> src/lib/AccessControlLib.sol:29:30
+   |
+29 |     bytes32 private constant AccessControlEnumerableStorageLocation =
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+ --> src/lib/storage/ConcreteAsyncVaultImplStorageLib.sol:6:30
+  |
+6 |     bytes32 private constant ConcreteAsyncVaultImplStorageLocation =
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:170:50
+    |
+170 |     function cancelRequest(address user, uint256 epochID) public {
+    |                                                  ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+ --> src/periphery/lib/SimpleStrategyStorageLib.sol:6:30
+  |
+6 |     bytes32 private constant SimpleStrategyStorageLocation =
+  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/unit-test/ConcretePredepositVaultImpl/LayerZeroClaimUnitTest.t.sol:257:9
+    |
+257 |         predepositVault.transfer(tempHolder, firstBatchShares);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteBridgedAsyncVaultImplBaseSetup.t.sol:6:9
+  |
+6 | import {IConcreteBridgedAsyncVaultImpl} from "../../src/interface/IConcreteBridgedAsyncVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:195:17
+    |
+195 |         uint256 epochID,
+    |                 ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:196:17
+    |
+196 |         uint256 latestEpochID,
+    |                 ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:209:36
+    |
+209 |     function getEpochState(uint256 epochID) public view returns (IConcreteAsyncVaultImpl.EpochState) {
+    |                                    ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:210:17
+    |
+210 |         uint256 latestEpochID = ConcreteAsyncVaultImplStorageLib.fetch().latestEpochID;
+    |                 ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/unit-test/ConcretePredepositVaultImpl/LayerZeroClaimUnitTest.t.sol:279:9
+    |
+279 |         predepositVault.transfer(user1, firstBatchShares);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test/mock/ERC4626StrategyMock.sol:21:9
+   |
+21 |         IERC20(underlyingVault.asset()).transferFrom(msg.sender, address(this), assets);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/storage/ConcreteAsyncVaultImplStorageLib.sol:12:17
+   |
+12 |         uint256 latestEpochID;
+   |                 ^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcretePredepositVaultImplBaseSetup.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcretePredepositVaultImplBaseSetup.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcretePredepositVaultImplBaseSetup.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcretePredepositVaultImplBaseSetup.t.sol:8:5
+  |
+8 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+  --> test/mock/ERC4626StrategyMock.sol:84:9
+   |
+84 |         IERC20(underlyingVault.asset()).transferFrom(msg.sender, address(underlyingVault), yieldAmount);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[screaming-snake-case-const]: constants should use SCREAMING_SNAKE_CASE
+  --> src/periphery/auxiliary/TwoWayFeeSplitter.sol:26:30
+   |
+26 |     bytes32 private constant ConcreteTwoWayFeeSplitterLocation =
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-const
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:4:8
+  |
+4 | import "./ERC4626.prop.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unused-import]: unused imports should be removed
+  --> test/common/ConcretePredepositVaultImplBaseSetup.t.sol:13:9
+   |
+13 | import {IConcretePredepositVaultImpl} from "../../src/interface/IConcretePredepositVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:225:17
+    |
+225 |         uint256 activeEpochID = $.latestEpochID;
+    |                 ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:227:17
+    |
+227 |         uint256 previousEpochID = activeEpochID - 1;
+    |                 ^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:240:38
+    |
+240 |     function _epochProcessed(uint256 epochID) private view returns (bool isProcessed) {
+    |                                      ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:330:14
+    |
+330 |     function _isEOA(address account) internal view returns (bool) {
+    |              ^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AccessControlLib.sol:46:83
+   |
+46 |         AccessControlEnumerableUpgradeable.AccessControlEnumerableStorage storage $ace =
+   |                                                                                   ^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:244:50
+    |
+244 |     function _epochPriceAndProcessedFlag(uint256 epochID) private view returns (uint256 epochPrice, bool isProcessed) {
+    |                                                  ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/lib/AsyncVaultHelperLib.sol:250:35
+    |
+250 |     function _epochIsOpen(uint256 epochID) private view returns (bool) {
+    |                                   ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/unit-test/ConcretePredepositVaultImpl/LayerZeroClaimUnitTest.t.sol:464:31
+    |
+464 |             bytes4 selector = bytes4(reason);
+    |                               ^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'bytes4' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AccessControlLib.sol:56:63
+   |
+56 |         AccessControlUpgradeable.AccessControlStorage storage $ac = __getAccessControlStorage();
+   |                                                               ^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteStandardVaultImplBaseSetup.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:348:14
+    |
+348 |     function _max_deposit(address from) internal virtual returns (uint256) {
+    |              ^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AccessControlLib.sol:70:63
+   |
+70 |         AccessControlUpgradeable.AccessControlStorage storage $ac = __getAccessControlStorage();
+   |                                                               ^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AccessControlLib.sol:81:63
+   |
+81 |         AccessControlUpgradeable.AccessControlStorage storage $ac = __getAccessControlStorage();
+   |                                                               ^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/E2E/HaltedStrategyE2ETest.t.sol:343:9
+    |
+343 |         asset.transfer(address(concreteStandardVault), allocationAmount);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/periphery/auxiliary/TwoWayFeeSplitter.sol:40:14
+   |
+40 |     modifier distributeFeesWithPrevSplitArgs(address vault) {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier distributeFeesWithPrevSplitArgs(address vault) {
+           -     TwoWayFeeSplit memory oldFeeSplit = s().feeSplit[vault];
+           -     _;
+           -     if (oldFeeSplit.set) _distributeFeesAndUpdate(vault, oldFeeSplit);
+           - }
+           + modifier distributeFeesWithPrevSplitArgs(address vault) {
+           +     _distributeFeesWithPrevSplitArgsBefore(vault);
+           +     _;
+           +     _distributeFeesWithPrevSplitArgsAfter(vault);
+           + }
+           + 
+           + function _distributeFeesWithPrevSplitArgsBefore(address vault) internal {
+           +     TwoWayFeeSplit memory oldFeeSplit = s().feeSplit[vault];
+           + }
+           + 
+           + function _distributeFeesWithPrevSplitArgsAfter(address vault) internal {
+           +     if (oldFeeSplit.set) _distributeFeesAndUpdate(vault, oldFeeSplit);
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteStandardVaultImplBaseSetup.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteStandardVaultImplBaseSetup.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteStandardVaultImplBaseSetup.t.sol:8:5
+  |
+8 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/lib/AccessControlLib.sol:91:63
+   |
+91 |         AccessControlUpgradeable.AccessControlStorage storage $ac = __getAccessControlStorage();
+   |                                                               ^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/echidna/EchidnaVaultTest.sol:98:14
+   |
+98 |     function echidna_solvency() public view returns (bool) {
+   |              ^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+   --> test/unit-test/factory/ConcreteFactoryUnitTest.t.sol:790:30
+    |
+790 |     address public immutable factory;
+    |                              ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unused-import]: unused imports should be removed
+ --> src/lib/AsyncVaultHelperLib.sol:4:9
+  |
+4 | import {ConcreteV2ConversionLib as ConversionLib} from "../lib/Conversion.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/AddStrategyWithDeallocationOrder.sol:6:9
+  |
+6 | import {ERC20Mock} from "../mock/ERC20Mock.sol";
+  |         ^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/AddStrategyWithDeallocationOrder.sol:7:9
+  |
+7 | import {AllocateModule} from "../../src/module/AllocateModule.sol";
+  |         ^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/AddStrategyWithDeallocationOrder.sol:8:9
+  |
+8 | import {ConcreteV2RolesLib as RolesLib} from "../../src/lib/Roles.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:353:14
+    |
+353 |     function _max_mint(address from) internal virtual returns (uint256) {
+    |              ^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseAsyncSetup.t.sol:4:9
+  |
+4 | import {IConcreteFactory, ConcreteFactoryBaseSetup, VaultProxy} from "./ConcreteFactoryBaseSetup.t.sol";
+  |         ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseAsyncSetup.t.sol:4:53
+  |
+4 | import {IConcreteFactory, ConcreteFactoryBaseSetup, VaultProxy} from "./ConcreteFactoryBaseSetup.t.sol";
+  |                                                     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseAsyncSetup.t.sol:5:9
+  |
+5 | import {IConcreteAsyncVaultImpl, ConcreteAsyncVaultImpl} from "../../src/implementation/ConcreteAsyncVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/echidna/EchidnaVaultTest.sol:112:14
+    |
+112 |     function echidna_asset_conservation() public view returns (bool) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+   --> test/unit-test/factory/ConcreteFactoryUnitTest.t.sol:822:31
+    |
+822 |     address private immutable _admin;
+    |                               ^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unused-import]: unused imports should be removed
+ --> src/periphery/strategies/BaseStrategy.sol:5:28
+  |
+5 | import {IStrategyTemplate, StrategyType} from "../../interface/IStrategyTemplate.sol";
+  |                            ^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> src/periphery/strategies/BaseStrategy.sol:11:9
+   |
+11 | import {Initializable} from "@openzeppelin-upgradeable/proxy/utils/Initializable.sol";
+   |         ^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:358:14
+    |
+358 |     function _max_withdraw(address from) internal virtual returns (uint256) {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.test.sol:363:14
+    |
+363 |     function _max_redeem(address from) internal virtual returns (uint256) {
+    |              ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/echidna/EchidnaVaultTest.sol:123:14
+    |
+123 |     function echidna_allocation_bounds() public view returns (bool) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/periphery/strategies/BaseStrategy.sol:68:14
+   |
+68 |     modifier onlyVault() {
+   |              ^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyVault() {
+           -     BaseStrategyStorage.BaseStrategyStorage storage baseStrategyStorage = BaseStrategyStorage.fetch();
+           -     if (msg.sender != baseStrategyStorage.vault) revert UnauthorizedVault();
+           -     _;
+           - }
+           + modifier onlyVault() {
+           +     _onlyVault();
+           +     _;
+           + }
+           + 
+           + function _onlyVault() internal {
+           +     BaseStrategyStorage.BaseStrategyStorage storage baseStrategyStorage = BaseStrategyStorage.fetch();
+           +     if (msg.sender != baseStrategyStorage.vault) revert UnauthorizedVault();
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseSetup.t.sol:4:9
+  |
+4 | import {IConcreteFactory, ConcreteFactoryBaseSetup, VaultProxy} from "./ConcreteFactoryBaseSetup.t.sol";
+  |         ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseSetup.t.sol:4:53
+  |
+4 | import {IConcreteFactory, ConcreteFactoryBaseSetup, VaultProxy} from "./ConcreteFactoryBaseSetup.t.sol";
+  |                                                     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/TestBaseSetup.t.sol:6:5
+  |
+6 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> src/periphery/strategies/SimpleStrategy.sol:5:9
+  |
+5 | import {BaseStrategyStorageLib as BaseStrategyStorage} from "../lib/BaseStrategyStorageLib.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src/common/UpgradeableVault.sol:29:30
+   |
+29 |     address public immutable factory;
+   |                              ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/echidna/EchidnaVaultTest.sol:133:14
+    |
+133 |     function echidna_conversion_consistency() public view returns (bool) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/periphery/E2E/SimpleStrategyE2ETest.t.sol:4:9
+  |
+4 | import {Test} from "forge-std/Test.sol";
+  |         ^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/periphery/E2E/SimpleStrategyE2ETest.t.sol:6:9
+  |
+6 | import {IERC20} from "@openzeppelin-contracts/interfaces/IERC20.sol";
+  |         ^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/E2E/SimpleStrategyE2ETest.t.sol:12:9
+   |
+12 | import {IConcreteStandardVaultImpl} from "../../../src/interface/IConcreteStandardVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/echidna/EchidnaVaultTest.sol:146:14
+    |
+146 |     function echidna_supply_bound() public view returns (bool) {
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/factory/ConcreteFactoryUnitTest.t.sol:10:28
+   |
+10 | import {IUpgradeableVault, UpgradeableVault} from "../../../src/common/UpgradeableVault.sol";
+   |                            ^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/echidna/EchidnaVaultTest.sol:8:9
+  |
+8 | import {IERC20} from "@openzeppelin-contracts/interfaces/IERC20.sol";
+  |         ^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/common/UpgradeableVault.sol:37:14
+   |
+37 |     modifier notInitialized() {
+   |              ^^^^^^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier notInitialized() {
+           -     if (_getInitializedVersion() != 0) {
+           -         revert AlreadyInitialized();
+           -     }
+           - 
+           -     _;
+           - }
+           + modifier notInitialized() {
+           +     _notInitialized();
+           +     _;
+           + }
+           + 
+           + function _notInitialized() internal {
+           +     if (_getInitializedVersion() != 0) {
+           +         revert AlreadyInitialized();
+           +     }
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteAsyncVaultImplBaseSetup.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteAsyncVaultImplBaseSetup.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteAsyncVaultImplBaseSetup.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteAsyncVaultImplBaseSetup.t.sol:8:5
+  |
+8 |     IConcreteAsyncVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/common/ConcreteAsyncVaultImplBaseSetup.t.sol:13:9
+   |
+13 | import {IConcreteAsyncVaultImpl} from "../../src/interface/IConcreteAsyncVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:132:14
+    |
+132 |     function fuzz_deposit(uint256 amount) external {
+    |              ^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:140:14
+    |
+140 |     function fuzz_withdraw(uint256 amount) external {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+  --> src/periphery/strategies/MultisigStrategy.sol:12:9
+   |
+12 | import {IERC4626} from "@openzeppelin-contracts/interfaces/IERC4626.sol";
+   |         ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:4:8
+  |
+4 | import "forge-std/Test.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:150:14
+    |
+150 |     function fuzz_mint(uint256 shares) external {
+    |              ^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:61:14
+   |
+61 |     function prop_asset(address caller) public {
+   |              ^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:68:14
+   |
+68 |     function prop_totalAssets(address caller) public {
+   |              ^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> src/implementation/ConcreteAsyncVaultImpl.sol:75:14
+   |
+75 |     function __ConcreteAsyncVaultImpl_init(address initialVaultManager) internal onlyInitializing {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:160:14
+    |
+160 |     function fuzz_redeem(uint256 shares) external {
+    |              ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:79:14
+   |
+79 |     function prop_convertToShares(address caller1, address caller2, uint256 assets) public {
+   |              ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/WithdrawFromAllocatedVaultE2ETest.t.sol:4:9
+  |
+4 | import {Test} from "forge-std/Test.sol";
+  |         ^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/WithdrawFromAllocatedVaultE2ETest.t.sol:5:9
+  |
+5 | import {ERC20Mock} from "../mock/ERC20Mock.sol";
+  |         ^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/WithdrawFromAllocatedVaultE2ETest.t.sol:6:9
+  |
+6 | import {IERC20} from "@openzeppelin-contracts/token/ERC20/IERC20.sol";
+  |         ^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+   --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:209:59
+    |
+209 |             currentEpoch, withdrawAmount, withdrawAmount, (totalAssets / totalSupply) * 10 ** 18
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+warning[divide-before-multiply]: multiplication should occur before division to avoid loss of precision
+   --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:219:13
+    |
+219 |             (totalAssets / totalSupply) * 10 ** 18,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#divide-before-multiply
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/unit-test/ShareDistributorTest.t.sol:13:9
+   |
+13 | import {IERC20} from "@openzeppelin-contracts/token/ERC20/IERC20.sol";
+   |         ^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/implementation/ConcreteAsyncVaultImpl.sol:91:36
+   |
+91 |     function cancelRequest(uint256 epochID) external virtual {
+   |                                    ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/implementation/ConcreteAsyncVaultImpl.sol:96:50
+   |
+96 |     function cancelRequest(address user, uint256 epochID) external virtual onlyRole(RolesLib.WITHDRAWAL_MANAGER) {
+   |                                                  ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src/periphery/strategies/MultisigStrategy.sol:61:14
+   |
+61 |     modifier onlyAdminOrOperator() {
+   |              ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: wrap modifier logic to reduce code size
+           
+           - modifier onlyAdminOrOperator() {
+           -     if (
+           -         !hasRole(PeripheryRolesLib.STRATEGY_ADMIN, msg.sender)
+           -             && !hasRole(PeripheryRolesLib.OPERATOR_ROLE, msg.sender)
+           -     ) {
+           -         revert NotAdminOrOperator();
+           -     }
+           -     _;
+           - }
+           + modifier onlyAdminOrOperator() {
+           +     _onlyAdminOrOperator();
+           +     _;
+           + }
+           + 
+           + function _onlyAdminOrOperator() internal {
+           +     if (
+           +         !hasRole(PeripheryRolesLib.STRATEGY_ADMIN, msg.sender)
+           +             && !hasRole(PeripheryRolesLib.OPERATOR_ROLE, msg.sender)
+           +     ) {
+           +         revert NotAdminOrOperator();
+           +     }
+           + }
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteStandardVaultImpl.sol:647:69
+    |
+647 |         CachedVaultStateLib.ConcreteCachedVaultStateStorage storage $cached = CachedVaultStateLib.fetch();
+    |                                                                     ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:89:14
+   |
+89 |     function prop_convertToAssets(address caller1, address caller2, uint256 shares) public {
+   |              ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:170:14
+    |
+170 |     function fuzz_transfer_shares(uint256 amount) external {
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:634:17
+    |
+634 |         uint256 epochID = concreteAsyncVault.latestEpochID();
+    |                 ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src/periphery/strategies/MultisigStrategy.sol:365:31
+    |
+365 |             uint256 absDiff = uint256(-diff);
+    |                               ^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:124:64
+    |
+124 |     function getUserEpochRequestInAssets(address user, uint256 epochID) external view virtual returns (uint256 assets) {
+    |                                                                ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:9:5
+  |
+9 |     ConcreteAsyncVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:12:9
+   |
+12 | import {ConcreteAsyncVaultImpl} from "../../../src/implementation/ConcreteAsyncVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:17:9
+   |
+17 | import {console} from "forge-std/console.sol";
+   |         ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcreteAsyncVaultImpl/QueueUnitTest.t.sol:22:9
+   |
+22 | import {console2 as console} from "forge-std/Test.sol";
+   |         ^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src/periphery/strategies/MultisigStrategy.sol:369:61
+    |
+369 |             multisigStrategyStorage.vaultDepositedAmount += uint256(diff);
+    |                                                             ^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/periphery/unit-test/HooksUnitTest.t.sol:25:14
+   |
+25 |     function set_flag(uint8 flag) public pure returns (uint96) {
+   |              ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> test/periphery/unit-test/HooksUnitTest.t.sol:26:23
+   |
+26 |         return uint96(1 << flag);
+   |                       ^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/LayerZeroClaimE2ETest.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/LayerZeroClaimE2ETest.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/LayerZeroClaimE2ETest.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/E2E/LayerZeroClaimE2ETest.t.sol:8:5
+  |
+8 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:152:64
+    |
+152 |     function claimUsersBatch(address[] calldata users, uint256 epochID)
+    |                                                                ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> src/implementation/ConcretePredepositVaultImpl.sol:5:9
+  |
+5 | import {IConcreteStandardVaultImpl} from "../interface/IConcreteStandardVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/ityfuzz/VaultFuzzTest.sol:181:14
+    |
+181 |     function fuzz_multi_operation(
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:103:14
+    |
+103 |     function prop_maxDeposit(address caller, address receiver) public {
+    |              ^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:172:56
+    |
+172 |     function getUserEpochRequest(address user, uint256 epochID) external view virtual returns (uint256 shares) {
+    |                                                        ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:177:14
+    |
+177 |     function latestEpochID() external view virtual returns (uint256) {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> src/periphery/hooks/UserDepositCapHook.sol:5:9
+  |
+5 | import {Hooks} from "../../interface/IHook.sol";
+  |         ^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:113:14
+    |
+113 |     function prop_previewDeposit(address caller, address receiver, address other, uint256 assets) public {
+    |              ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:187:51
+    |
+187 |     function totalRequestedSharesPerEpoch(uint256 epochID) external view virtual returns (uint256) {
+    |                                                   ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteFactoryBaseSetup.t.sol:5:9
+  |
+5 | import {IConcreteFactory, ConcreteFactory, VaultProxy} from "../../src/factory/ConcreteFactory.sol";
+  |         ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/common/ConcreteFactoryBaseSetup.t.sol:5:44
+  |
+5 | import {IConcreteFactory, ConcreteFactory, VaultProxy} from "../../src/factory/ConcreteFactory.sol";
+  |                                            ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/ityfuzz/VaultFuzzTest.sol:5:9
+  |
+5 | import {console} from "forge-std/console.sol";
+  |         ^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/ityfuzz/VaultFuzzTest.sol:12:9
+   |
+12 | import {ConcreteV2RolesLib as RolesLib} from "../../src/lib/Roles.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/ityfuzz/VaultFuzzTest.sol:13:9
+   |
+13 | import {IERC20} from "@openzeppelin-contracts/interfaces/IERC20.sol";
+   |         ^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:197:44
+    |
+197 |     function getEpochPricePerShare(uint256 epochID) public view virtual returns (uint256) {
+    |                                            ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:122:14
+    |
+122 |     function prop_deposit(address caller, address receiver, uint256 assets) public {
+    |              ^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:203:36
+    |
+203 |     function getEpochState(uint256 epochID) external view virtual returns (EpochState) {
+    |                                    ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/ityfuzz/VaultFuzzTest.sol:177:9
+    |
+177 |         vault.transfer(user2, amount);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:147:14
+    |
+147 |     function prop_maxMint(address caller, address receiver) public {
+    |              ^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> src/periphery/predeposit/ShareDistributor.sol:7:5
+  |
+7 |     MessagingFee
+  |     ^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:157:14
+    |
+157 |     function prop_previewMint(address caller, address receiver, address other, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/implementation/ConcreteAsyncVaultImpl.sol:232:21
+    |
+232 |             uint256 currentEpochID = $.latestEpochID;
+    |                     ^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/periphery/unit-test/SimpleStrategyUnitTest.t.sol:16:30
+   |
+16 |     address public immutable asset;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:166:14
+    |
+166 |     function prop_mint(address caller, address receiver, uint256 shares) public {
+    |              ^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:4:9
+  |
+4 | import {Test} from "forge-std/Test.sol";
+  |         ^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:6:9
+  |
+6 | import {IERC20} from "@openzeppelin-contracts/interfaces/IERC20.sol";
+  |         ^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:10:9
+   |
+10 | import {BaseStrategy} from "../../../src/periphery/strategies/BaseStrategy.sol";
+   |         ^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:12:9
+   |
+12 | import {IConcreteStandardVaultImpl} from "../../../src/interface/IConcreteStandardVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> src/implementation/ConcreteAsyncVaultImpl.sol:22:9
+   |
+22 | import {IERC4626} from "@openzeppelin-contracts/interfaces/IERC4626.sol";
+   |         ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/periphery/unit-test/MultisigStrategyUnitTest.t.sol:17:30
+   |
+17 |     address public immutable asset;
+   |                              ^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:192:14
+    |
+192 |     function prop_maxWithdraw(address caller, address owner) public {
+    |              ^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:202:14
+    |
+202 |     function prop_previewWithdraw(address caller, address receiver, address owner, address other, uint256 assets)
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> src/periphery/predeposit/ShareDistributor.sol:120:9
+    |
+120 |         IERC20(targetVault).transfer(user, shares);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/unit-test/SimpleStrategyUnitTest.t.sol:11:9
+   |
+11 | import {IERC4626} from "@openzeppelin-contracts/interfaces/IERC4626.sol";
+   |         ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:54:37
+   |
+54 |     error EpochNotProcessed(uint256 epochID);
+   |                                     ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:59:41
+   |
+59 |     error EpochAlreadyProcessed(uint256 epochID);
+   |                                         ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:75:46
+   |
+75 |     event WithdrawalQueueInitialized(uint256 epochID);
+   |                                              ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:80:45
+   |
+80 |     error PreviousEpochNotProcessed(uint256 epochID);
+   |                                             ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:85:49
+   |
+85 |     error PreviousEpochAlreadyProcessed(uint256 epochID);
+   |                                                 ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:91:38
+   |
+91 |     error EpochAlreadyClosed(uint256 epochID);
+   |                                      ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> src/interface/IConcreteAsyncVaultImpl.sol:97:34
+   |
+97 |     error EpochStillOpen(uint256 epochID);
+   |                                  ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:112:17
+    |
+112 |         uint256 epochID
+    |                 ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:121:75
+    |
+121 |     event RequestCancelled(address indexed owner, uint256 shares, uint256 epochID);
+    |                                                                           ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:138:34
+    |
+138 |     event EpochProcessed(uint256 epochID, uint256 shares, uint256 assets, uint256 sharePrice);
+    |                                  ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:147:81
+    |
+147 |     event RequestMovedToNextEpoch(address indexed user, uint256 shares, uint256 currentEpochID, uint256 nextEpochID);
+    |                                                                                 ^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:147:105
+    |
+147 |     event RequestMovedToNextEpoch(address indexed user, uint256 shares, uint256 currentEpochID, uint256 nextEpochID);
+    |                                                                                                         ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:153:31
+    |
+153 |     event EpochClosed(uint256 epochID);
+    |                               ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> src/periphery/predeposit/ShareDistributor.sol:152:13
+    |
+152 |             IERC20(targetVault).transfer(users[i], sharesArray[i]);
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> src/periphery/predeposit/ShareDistributor.sol:173:9
+    |
+173 |         IERC20(targetVault).transfer(msg.sender, amount);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> test/periphery/unit-test/UserDepositCapHook.t.sol:42:31
+   |
+42 |         uint96 flags = uint96(1 << HooksLibV1.PRE_DEPOSIT) | uint96(1 << HooksLibV1.PRE_MINT);
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcretePredepositVaultImpl/WithdrawalLockUnitTest.t.sol:5:9
+  |
+5 | import {IConcretePredepositVaultImpl} from "../../../src/interface/IConcretePredepositVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:176:50
+    |
+176 |     function cancelRequest(address user, uint256 epochID) external;
+    |                                                  ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:184:36
+    |
+184 |     function cancelRequest(uint256 epochID) external;
+    |                                    ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> test/periphery/unit-test/UserDepositCapHook.t.sol:42:69
+   |
+42 |         uint96 flags = uint96(1 << HooksLibV1.PRE_DEPOSIT) | uint96(1 << HooksLibV1.PRE_MINT);
+   |                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/periphery/unit-test/UserDepositCapHook.t.sol:49:14
+   |
+49 |     function set_flag(uint8 flag) public pure returns (uint96) {
+   |              ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[incorrect-shift]: the order of args in a shift operation is incorrect
+  --> test/periphery/unit-test/UserDepositCapHook.t.sol:50:23
+   |
+50 |         return uint96(1 << flag);
+   |                       ^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#incorrect-shift
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:235:64
+    |
+235 |     function getUserEpochRequestInAssets(address user, uint256 epochID) external view returns (uint256 assets);
+    |                                                                ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:244:56
+    |
+244 |     function getUserEpochRequest(address user, uint256 epochID) external view returns (uint256 shares);
+    |                                                        ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:252:36
+    |
+252 |     function getEpochState(uint256 epochID) external view returns (EpochState);
+    |                                    ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:259:14
+    |
+259 |     function latestEpochID() external view returns (uint256);
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:275:51
+    |
+275 |     function totalRequestedSharesPerEpoch(uint256 epochID) external view returns (uint256);
+    |                                                   ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:8:5
+  |
+8 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:9:5
+  |
+9 |     ConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:17:9
+   |
+17 | import {ERC4626StrategyMock} from "../../mock/ERC4626StrategyMock.sol";
+   |         ^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcretePredepositVaultImpl/UpgradeToPredeposit.t.sol:7:9
+  |
+7 | import {IPredepostVaultOApp} from "../../../src/periphery/interface/IPredepostVaultOApp.sol";
+  |         ^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/unit-test/ConcretePredepositVaultImpl/UpgradeToPredeposit.t.sol:9:9
+  |
+9 | import {IConcretePredepositVaultImpl} from "../../../src/interface/IConcretePredepositVaultImpl.sol";
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcretePredepositVaultImpl/UpgradeToPredeposit.t.sol:10:9
+   |
+10 | import {IConcreteStandardVaultImpl} from "../../../src/interface/IConcreteStandardVaultImpl.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/unit-test/ConcretePredepositVaultImpl/UpgradeToPredeposit.t.sol:17:9
+   |
+17 | import {console} from "forge-std/console.sol";
+   |         ^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+   --> src/interface/IConcreteAsyncVaultImpl.sol:296:44
+    |
+296 |     function getEpochPricePerShare(uint256 epochID) external view returns (uint256);
+    |                                            ^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[unused-import]: unused imports should be removed
+ --> test/periphery/unit-test/MultisigStrategyUnitTest.t.sol:6:9
+  |
+6 | import {IBaseStrategy} from "../../../src/periphery/interface/IBaseStrategy.sol";
+  |         ^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/unit-test/MultisigStrategyUnitTest.t.sol:12:9
+   |
+12 | import {IERC4626} from "@openzeppelin-contracts/interfaces/IERC4626.sol";
+   |         ^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/periphery/unit-test/MultisigStrategyUnitTest.t.sol:13:9
+   |
+13 | import {console2 as console} from "forge-std/console2.sol";
+   |         ^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:472:36
+    |
+472 |         strategy.adjustTotalAssets(int256(yieldAmount), nextNonce);
+    |                                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ManagementFeeFuzzTest.t.sol:5:5
+  |
+5 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ManagementFeeFuzzTest.t.sol:6:5
+  |
+6 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ManagementFeeFuzzTest.t.sol:7:5
+  |
+7 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:7:5
+  |
+7 |     IConcreteFactory,
+  |     ^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:8:5
+  |
+8 |     ConcreteFactoryBaseSetup,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ManagementFeeFuzzTest.t.sol:8:5
+  |
+8 |     IConcreteStandardVaultImpl,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> test/periphery/unit-test/FeeSplitterTest.t.sol:17:30
+   |
+17 |     address public immutable vaultManager;
+   |                              ^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:213:14
+    |
+213 |     function prop_withdraw(address caller, address receiver, address owner, uint256 assets) public {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+  --> test/deploy/DeployToAnvil.t.sol:12:9
+   |
+12 | import {ConcreteV2RolesLib as RolesLib} from "../../src/lib/Roles.sol";
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:4:8
+  |
+4 | import "../a16z-erc4626-tests/ERC4626.prop.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+   --> test/fuzz/ConcreteFactoryFuzz.t.sol:207:31
+    |
+207 |     address private immutable _factory;
+    |                               ^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[erc20-unchecked-transfer]: ERC20 'transfer' and 'transferFrom' calls should check the return value
+   --> test/fuzz/AllocateModule/AllocateModuleFuzzTest.t.sol:108:9
+    |
+108 |         IERC20(token).transfer(msg.sender, rescueAmount);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#erc20-unchecked-transfer
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:32:14
+   |
+32 |     function prop_RT_deposit_redeem_withRebalancing(address caller, uint256 assets) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:9:5
+  |
+9 |     VaultProxy,
+  |     ^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:11:5
+   |
+11 |     ConcreteStandardVaultImpl,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:15:9
+   |
+15 | import {InvariantUtils} from "../../invariant/helpers/InvariantUtils.sol";
+   |         ^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+  --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:16:9
+   |
+16 | import {Math} from "@openzeppelin-contracts/utils/math/Math.sol";
+   |         ^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:51:14
+   |
+51 |     function prop_RT_deposit_withdraw_withRebalancing(address caller, uint256 assets) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.test.sol:4:8
+  |
+4 | import "./ConcreteStandardVaultImpl.prop.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.test.sol:5:8
+  |
+5 | import "../a16z-erc4626-tests/ERC4626.test.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:63:52
+   |
+63 |         concreteStandardVault.updatePerformanceFee(uint16(performanceFee));
+   |                                                    ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: Consider disabling this lint if you're certain the cast is safe:
+           
+           // casting to 'uint16' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:64:51
+   |
+64 |         concreteStandardVault.updateManagementFee(uint16(managementFee));
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: Consider disabling this lint if you're certain the cast is safe:
+           
+           // casting to 'uint16' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:117:43
+    |
+117 |         yieldOrLoss = bound(yieldOrLoss, -int256(strategy1AllocationAmount), int256(ASSET_SUPPLY_THIS));
+    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:117:78
+    |
+117 |         yieldOrLoss = bound(yieldOrLoss, -int256(strategy1AllocationAmount), int256(ASSET_SUPPLY_THIS));
+    |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:70:14
+   |
+70 |     function prop_previewDeposit_withStrategyAllocation(address caller, uint256 assets) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:26:20
+   |
+26 |     uint256 public ghost_lastTotalAssets;
+   |                    ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:27:20
+   |
+27 |     uint256 public ghost_strategiesCount;
+   |                    ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:503:36
+    |
+503 |         strategy.adjustTotalAssets(int256(yieldAmount), nextNonce);
+    |                                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+  --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:89:14
+   |
+89 |     function prop_previewRedeem_afterStrategyYield(address caller, uint256 shares) public {
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteFactoryFuzz.t.sol:4:9
+  |
+4 | import {Test} from "forge-std/Test.sol";
+  |         ^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[unused-import]: unused imports should be removed
+ --> test/fuzz/ConcreteFactoryFuzz.t.sol:7:9
+  |
+7 | import {ConcreteFactory} from "../../src/factory/ConcreteFactory.sol";
+  |         ^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:153:47
+    |
+153 |             asset.approve(address(strategy1), uint256(yieldOrLoss));
+    |                                               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:154:37
+    |
+154 |             strategy1.simulateYield(uint256(yieldOrLoss));
+    |                                     ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:159:40
+    |
+159 |             console.log("loss amount", uint256(-yieldOrLoss));
+    |                                        ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/fuzz/ConcreteStandardVaultImpl/ConcreteStandardVaultUserOpsTest.t.sol:160:36
+    |
+160 |             strategy1.simulateLoss(uint256(-yieldOrLoss));
+    |                                    ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/unit-test/FeeSplitterTest.t.sol:150:49
+    |
+150 |         feeSplitter.setFeeSplit(address(vault), uint32(feeFraction), alice, bob);
+    |                                                 ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint32' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:28:20
+   |
+28 |     uint256 public ghost_totalAllocated;
+   |                    ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:572:36
+    |
+572 |         strategy.adjustTotalAssets(int256(largeYieldAmount), nextNonce);
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-variable]: mutable variables should use mixedCase
+  --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:29:40
+   |
+29 |     mapping(address => uint256) public ghost_strategyAllocated;
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-variable
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:240:14
+    |
+240 |     function prop_maxRedeem(address caller, address owner) public {
+    |              ^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:602:46
+    |
+602 |         strategy.unpauseAndAdjustTotalAssets(int256(smallerYieldAmount));
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:634:36
+    |
+634 |         strategy.adjustTotalAssets(int256(yieldAmount), nextNonce);
+    |                                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:250:14
+    |
+250 |     function prop_previewRedeem(address caller, address receiver, address owner, address other, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:108:14
+    |
+108 |     function prop_maxWithdraw_withStrategyConstraints(address caller, address owner) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/periphery/E2E/MultisigStrategyE2ETest.t.sol:684:36
+    |
+684 |         strategy.adjustTotalAssets(int256(yieldAmount), nextNonce);
+    |                                    ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[unused-import]: unused imports should be removed
+ --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:9:15
+  |
+9 | import {Test, console2} from "forge-std/Test.sol";
+  |               ^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unused-import
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/concrete-tests/ConcreteStandardVaultImpl.prop.sol:123:14
+    |
+123 |     function prop_totalAssets_reflectsStrategyAllocations(address caller) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> test/invariant/handlers/ConcreteStandardVaultHandler.t.sol:322:59
+    |
+322 |         uint256 maxYieldForStrategy = type(uint120).max - uint120(allocatedAmountBefore);
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Consider disabling this lint if you're certain the cast is safe:
+            
+            // casting to 'uint120' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:259:14
+    |
+259 |     function prop_redeem(address caller, address receiver, address owner, uint256 shares) public {
+    |              ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:285:14
+    |
+285 |     function prop_RT_deposit_redeem(address caller, uint256 assets) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:297:14
+    |
+297 |     function prop_RT_deposit_withdraw(address caller, uint256 assets) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:307:14
+    |
+307 |     function prop_RT_redeem_deposit(address caller, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:319:14
+    |
+319 |     function prop_RT_redeem_mint(address caller, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:329:14
+    |
+329 |     function prop_RT_mint_withdraw(address caller, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:341:14
+    |
+341 |     function prop_RT_mint_redeem(address caller, uint256 shares) public {
+    |              ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:351:14
+    |
+351 |     function prop_RT_withdraw_mint(address caller, uint256 assets) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:363:14
+    |
+363 |     function prop_RT_withdraw_deposit(address caller, uint256 assets) public {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:375:14
+    |
+375 |     function vault_convertToShares(uint256 assets) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:379:14
+    |
+379 |     function vault_convertToAssets(uint256 shares) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:383:14
+    |
+383 |     function vault_maxDeposit(address receiver) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:387:14
+    |
+387 |     function vault_maxMint(address receiver) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:391:14
+    |
+391 |     function vault_maxWithdraw(address owner) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:395:14
+    |
+395 |     function vault_maxRedeem(address owner) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:399:14
+    |
+399 |     function vault_previewDeposit(uint256 assets) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:403:14
+    |
+403 |     function vault_previewMint(uint256 shares) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:407:14
+    |
+407 |     function vault_previewWithdraw(uint256 assets) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:411:14
+    |
+411 |     function vault_previewRedeem(uint256 shares) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:415:14
+    |
+415 |     function vault_deposit(uint256 assets, address receiver) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:419:14
+    |
+419 |     function vault_mint(uint256 shares, address receiver) internal returns (uint256) {
+    |              ^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:423:14
+    |
+423 |     function vault_withdraw(uint256 assets, address receiver, address owner) internal returns (uint256) {
+    |              ^^^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:427:14
+    |
+427 |     function vault_redeem(uint256 shares, address receiver, address owner) internal returns (uint256) {
+    |              ^^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[mixed-case-function]: function names should use mixedCase
+   --> test/property/common/a16z-erc4626-tests/ERC4626.prop.sol:431:14
+    |
+431 |     function _call_vault(bytes memory data) internal returns (uint256) {
+    |              ^^^^^^^^^^^
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+
+{"success": false, "error": "Traceback (most recent call last):\n  File \"/home/dok/.local/share/pipx/venvs/mythril2/lib/python3.12/site-packages/mythril2/interfaces/cli.py\", line 964, in parse_args_and_execute\n    address = load_code(disassembler, args)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dok/.local/share/pipx/venvs/mythril2/lib/python3.12/site-packages/mythril2/interfaces/cli.py\", line 718, in load_code\n    address, _ = disassembler.load_from_foundry()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dok/.local/share/pipx/venvs/mythril2/lib/python3.12/site-packages/mythril2/mythril/mythril_disassembler.py\", line 184, in load_from_foundry\n    os.listdir(build_dir), key=lambda x: os.path.getmtime(Path(build_dir, x))\n    ^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/dok/web3/concrete-earn-v2-bug-bounty/artifacts/contracts/build-info'\n", "issues": []}

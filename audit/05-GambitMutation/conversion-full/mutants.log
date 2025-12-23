@@ -1,0 +1,20 @@
+1,BinaryOpMutation,src/lib/Conversion.sol,19:25, + ,-
+2,BinaryOpMutation,src/lib/Conversion.sol,19:25, + ,*
+3,BinaryOpMutation,src/lib/Conversion.sol,19:25, + ,%
+4,BinaryOpMutation,src/lib/Conversion.sol,19:25, + ,**
+5,BinaryOpMutation,src/lib/Conversion.sol,20:25, + ,-
+6,BinaryOpMutation,src/lib/Conversion.sol,20:25, + ,*
+7,BinaryOpMutation,src/lib/Conversion.sol,20:25, + ,/
+8,IfStatementMutation,src/lib/Conversion.sol,23:13,safeMode && shares == 0,true
+9,IfStatementMutation,src/lib/Conversion.sol,23:13,safeMode && shares == 0,false
+10,BinaryOpMutation,src/lib/Conversion.sol,35:25, + ,-
+11,BinaryOpMutation,src/lib/Conversion.sol,35:25, + ,/
+12,BinaryOpMutation,src/lib/Conversion.sol,35:25, + ,%
+13,BinaryOpMutation,src/lib/Conversion.sol,35:25, + ,**
+14,BinaryOpMutation,src/lib/Conversion.sol,36:25, + ,-
+15,BinaryOpMutation,src/lib/Conversion.sol,36:25, + ,*
+16,BinaryOpMutation,src/lib/Conversion.sol,36:25, + ,/
+17,BinaryOpMutation,src/lib/Conversion.sol,36:25, + ,%
+18,BinaryOpMutation,src/lib/Conversion.sol,36:25, + ,**
+19,IfStatementMutation,src/lib/Conversion.sol,39:13,safeMode && assets == 0,true
+20,IfStatementMutation,src/lib/Conversion.sol,39:13,safeMode && assets == 0,false

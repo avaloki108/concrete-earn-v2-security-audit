@@ -1,0 +1,12 @@
+{
+  "filename": "src/implementation/ConcreteStandardVaultImpl.sol",
+  "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty",
+  "outdir": "/home/dok/web3/concrete-earn-v2-bug-bounty/audit/05-GambitMutation/output",
+  "num_mutants": 30,
+  "solc_remappings": [
+    "@openzeppelin-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+    "@openzeppelin-contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=lib/forge-std/src/"
+  ]
+}
+

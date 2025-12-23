@@ -1,0 +1,30 @@
+1,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,73:9,"require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation())",assert(true)
+2,RequireMutation,src/factory/ConcreteFactory.sol,73:17,IUpgradeableVault(implementation).factory() == address(this),true
+3,RequireMutation,src/factory/ConcreteFactory.sol,76:17,$.implementations.add(implementation),false
+4,RequireMutation,src/factory/ConcreteFactory.sol,86:17,!$.blocked[version],true
+5,RequireMutation,src/factory/ConcreteFactory.sol,86:17,!$.blocked[version],false
+6,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,88:9,$.blocked[version] = true,assert(true)
+7,AssignmentMutation,src/factory/ConcreteFactory.sol,88:30,true,false
+8,SwapArgumentsOperatorMutation,src/factory/ConcreteFactory.sol,102:17,fromVersion < toVersion,toVersion < fromVersion
+9,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,105:9,$.migratable[fromVersion][toVersion] = true,assert(true)
+10,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,123:9,CFBSLib.fetch().vaults[predictedAddress] = true,assert(true)
+11,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,129:9,"require(predictedAddress == concreteVault, InvalidVaultAddress())",assert(true)
+12,RequireMutation,src/factory/ConcreteFactory.sol,129:17,predictedAddress == concreteVault,true
+13,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,191:9,"require(vaultAddresses.length == data.length, InvalidDataLength())",assert(true)
+14,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,193:13,"_upgrade(vaultAddresses[i], newVersion, data[i])",assert(true)
+15,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,192:56,i++,assert(true)
+16,BinaryOpMutation,src/factory/ConcreteFactory.sol,208:58, - ,+
+17,BinaryOpMutation,src/factory/ConcreteFactory.sol,208:58, - ,**
+18,SwapArgumentsOperatorMutation,src/factory/ConcreteFactory.sol,208:51,version - 1,1 - version
+19,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,246:9,"require(vault != address(0), ZeroAddress())",assert(true)
+20,RequireMutation,src/factory/ConcreteFactory.sol,246:17,vault != address(0),false
+21,RequireMutation,src/factory/ConcreteFactory.sol,247:17,!CFBSLib.fetch().vaults[vault],true
+22,RequireMutation,src/factory/ConcreteFactory.sol,248:17,IUpgradeableVault(vault).factory() == address(this),false
+23,AssignmentMutation,src/factory/ConcreteFactory.sol,250:41,true,false
+24,RequireMutation,src/factory/ConcreteFactory.sol,262:17,isRegisteredVault(vault),false
+25,RequireMutation,src/factory/ConcreteFactory.sol,267:17,newVersion > currentVaultVersion,true
+26,RequireMutation,src/factory/ConcreteFactory.sol,267:17,newVersion > currentVaultVersion,false
+27,DeleteExpressionMutation,src/factory/ConcreteFactory.sol,268:9,"require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate())",assert(true)
+28,RequireMutation,src/factory/ConcreteFactory.sol,268:17,"isMigratable(currentVaultVersion, newVersion)",false
+29,RequireMutation,src/factory/ConcreteFactory.sol,269:17,!isBlocked(newVersion),true
+30,RequireMutation,src/factory/ConcreteFactory.sol,269:17,!isBlocked(newVersion),false

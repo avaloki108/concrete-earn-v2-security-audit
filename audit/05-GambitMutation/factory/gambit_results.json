@@ -1,0 +1,242 @@
+[
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -70,7 +70,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function approveImplementation(address implementation) external onlyOwner {\n-        require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation());\n+        /// DeleteExpressionMutation(`require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation())` |==> `assert(true)`) of: `require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation());`\n+        assert(true);\n         // load the storage variable\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n         require($.implementations.add(implementation), AlreadyApproved());\n",
+    "id": "1",
+    "name": "mutants/1/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -70,7 +70,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function approveImplementation(address implementation) external onlyOwner {\n-        require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation());\n+        /// RequireMutation(`IUpgradeableVault(implementation).factory() == address(this)` |==> `true`) of: `require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation());`\n+        require(true, InvalidImplementation());\n         // load the storage variable\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n         require($.implementations.add(implementation), AlreadyApproved());\n",
+    "id": "2",
+    "name": "mutants/2/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -73,7 +73,8 @@\n         require(IUpgradeableVault(implementation).factory() == address(this), InvalidImplementation());\n         // load the storage variable\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n-        require($.implementations.add(implementation), AlreadyApproved());\n+        /// RequireMutation(`$.implementations.add(implementation)` |==> `false`) of: `require($.implementations.add(implementation), AlreadyApproved());`\n+        require(false, AlreadyApproved());\n \n         emit ApprovedImplementation(implementation);\n     }\n",
+    "id": "3",
+    "name": "mutants/3/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -83,7 +83,8 @@\n      */\n     function blockImplementation(uint64 version) external onlyOwner checkVersion(version) {\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n-        require(!$.blocked[version], AlreadyBlocked());\n+        /// RequireMutation(`!$.blocked[version]` |==> `true`) of: `require(!$.blocked[version], AlreadyBlocked());`\n+        require(true, AlreadyBlocked());\n \n         $.blocked[version] = true;\n \n",
+    "id": "4",
+    "name": "mutants/4/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -83,7 +83,8 @@\n      */\n     function blockImplementation(uint64 version) external onlyOwner checkVersion(version) {\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n-        require(!$.blocked[version], AlreadyBlocked());\n+        /// RequireMutation(`!$.blocked[version]` |==> `false`) of: `require(!$.blocked[version], AlreadyBlocked());`\n+        require(false, AlreadyBlocked());\n \n         $.blocked[version] = true;\n \n",
+    "id": "5",
+    "name": "mutants/5/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -85,7 +85,8 @@\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n         require(!$.blocked[version], AlreadyBlocked());\n \n-        $.blocked[version] = true;\n+        /// DeleteExpressionMutation(`$.blocked[version] = true` |==> `assert(true)`) of: `$.blocked[version] = true;`\n+        assert(true);\n \n         emit Blocked(version);\n     }\n",
+    "id": "6",
+    "name": "mutants/6/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "AssignmentMutation",
+    "diff": "--- original\n+++ mutant\n@@ -85,7 +85,8 @@\n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n         require(!$.blocked[version], AlreadyBlocked());\n \n-        $.blocked[version] = true;\n+        /// AssignmentMutation(`true` |==> `false`) of: `$.blocked[version] = true;`\n+        $.blocked[version] = false;\n \n         emit Blocked(version);\n     }\n",
+    "id": "7",
+    "name": "mutants/7/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -99,7 +99,8 @@\n         checkVersion(fromVersion)\n         checkVersion(toVersion)\n     {\n-        require(fromVersion < toVersion, OldVersion());\n+        /// SwapArgumentsOperatorMutation(`fromVersion < toVersion` |==> `toVersion < fromVersion`) of: `require(fromVersion < toVersion, OldVersion());`\n+        require(toVersion < fromVersion, OldVersion());\n \n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n         $.migratable[fromVersion][toVersion] = true;\n",
+    "id": "8",
+    "name": "mutants/8/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -102,7 +102,8 @@\n         require(fromVersion < toVersion, OldVersion());\n \n         CFBSLib.ConcreteFactoryBaseStorage storage $ = CFBSLib.fetch();\n-        $.migratable[fromVersion][toVersion] = true;\n+        /// DeleteExpressionMutation(`$.migratable[fromVersion][toVersion] = true` |==> `assert(true)`) of: `$.migratable[fromVersion][toVersion] = true;`\n+        assert(true);\n \n         emit Migratable(fromVersion, toVersion);\n     }\n",
+    "id": "9",
+    "name": "mutants/9/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -120,7 +120,8 @@\n     function create(uint64 version, address ownerAddr, bytes calldata data, bytes32 salt) public returns (address) {\n         address predictedAddress = predictVaultAddress(version, ownerAddr, data, salt);\n \n-        CFBSLib.fetch().vaults[predictedAddress] = true;\n+        /// DeleteExpressionMutation(`CFBSLib.fetch().vaults[predictedAddress] = true` |==> `assert(true)`) of: `CFBSLib.fetch().vaults[predictedAddress] = true;`\n+        assert(true);\n         bytes memory bytecode = _computeBytecode(version, ownerAddr, data);\n \n         // Deploy using OpenZeppelin Create2\n",
+    "id": "10",
+    "name": "mutants/10/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -126,7 +126,8 @@\n         // Deploy using OpenZeppelin Create2\n         address concreteVault = Create2.deploy(0, salt, bytecode);\n \n-        require(predictedAddress == concreteVault, InvalidVaultAddress());\n+        /// DeleteExpressionMutation(`require(predictedAddress == concreteVault, InvalidVaultAddress())` |==> `assert(true)`) of: `require(predictedAddress == concreteVault, InvalidVaultAddress());`\n+        assert(true);\n \n         // Mark the vault as deployed by this factory\n \n",
+    "id": "11",
+    "name": "mutants/11/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -126,7 +126,8 @@\n         // Deploy using OpenZeppelin Create2\n         address concreteVault = Create2.deploy(0, salt, bytecode);\n \n-        require(predictedAddress == concreteVault, InvalidVaultAddress());\n+        /// RequireMutation(`predictedAddress == concreteVault` |==> `true`) of: `require(predictedAddress == concreteVault, InvalidVaultAddress());`\n+        require(true, InvalidVaultAddress());\n \n         // Mark the vault as deployed by this factory\n \n",
+    "id": "12",
+    "name": "mutants/12/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -188,7 +188,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function batchUpgrade(address[] calldata vaultAddresses, uint64 newVersion, bytes[] calldata data) external {\n-        require(vaultAddresses.length == data.length, InvalidDataLength());\n+        /// DeleteExpressionMutation(`require(vaultAddresses.length == data.length, InvalidDataLength())` |==> `assert(true)`) of: `require(vaultAddresses.length == data.length, InvalidDataLength());`\n+        assert(true);\n         for (uint256 i = 0; i < vaultAddresses.length; i++) {\n             _upgrade(vaultAddresses[i], newVersion, data[i]);\n         }\n",
+    "id": "13",
+    "name": "mutants/13/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -190,7 +190,8 @@\n     function batchUpgrade(address[] calldata vaultAddresses, uint64 newVersion, bytes[] calldata data) external {\n         require(vaultAddresses.length == data.length, InvalidDataLength());\n         for (uint256 i = 0; i < vaultAddresses.length; i++) {\n-            _upgrade(vaultAddresses[i], newVersion, data[i]);\n+            /// DeleteExpressionMutation(`_upgrade(vaultAddresses[i], newVersion, data[i])` |==> `assert(true)`) of: `_upgrade(vaultAddresses[i], newVersion, data[i]);`\n+            assert(true);\n         }\n     }\n \n",
+    "id": "14",
+    "name": "mutants/14/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -189,7 +189,8 @@\n      */\n     function batchUpgrade(address[] calldata vaultAddresses, uint64 newVersion, bytes[] calldata data) external {\n         require(vaultAddresses.length == data.length, InvalidDataLength());\n-        for (uint256 i = 0; i < vaultAddresses.length; i++) {\n+        /// DeleteExpressionMutation(`i++` |==> `assert(true)`) of: `for (uint256 i = 0; i < vaultAddresses.length; i++) {`\n+        for (uint256 i = 0; i < vaultAddresses.length; assert(true)) {\n             _upgrade(vaultAddresses[i], newVersion, data[i]);\n         }\n     }\n",
+    "id": "15",
+    "name": "mutants/15/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -205,7 +205,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function getImplementationByVersion(uint64 version) public view checkVersion(version) returns (address) {\n-        return CFBSLib.fetch().implementations.at(version - 1);\n+        /// BinaryOpMutation(`-` |==> `+`) of: `return CFBSLib.fetch().implementations.at(version - 1);`\n+        return CFBSLib.fetch().implementations.at(version+1);\n     }\n \n     /**\n",
+    "id": "16",
+    "name": "mutants/16/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -205,7 +205,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function getImplementationByVersion(uint64 version) public view checkVersion(version) returns (address) {\n-        return CFBSLib.fetch().implementations.at(version - 1);\n+        /// BinaryOpMutation(`-` |==> `**`) of: `return CFBSLib.fetch().implementations.at(version - 1);`\n+        return CFBSLib.fetch().implementations.at(version**1);\n     }\n \n     /**\n",
+    "id": "17",
+    "name": "mutants/17/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -205,7 +205,8 @@\n      * @inheritdoc IConcreteFactory\n      */\n     function getImplementationByVersion(uint64 version) public view checkVersion(version) returns (address) {\n-        return CFBSLib.fetch().implementations.at(version - 1);\n+        /// SwapArgumentsOperatorMutation(`version - 1` |==> `1 - version`) of: `return CFBSLib.fetch().implementations.at(version - 1);`\n+        return CFBSLib.fetch().implementations.at(1 - version);\n     }\n \n     /**\n",
+    "id": "18",
+    "name": "mutants/18/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -243,7 +243,8 @@\n      * @param vault The vault address to register\n      */\n     function registerVault(address vault) external onlyOwner {\n-        require(vault != address(0), ZeroAddress());\n+        /// DeleteExpressionMutation(`require(vault != address(0), ZeroAddress())` |==> `assert(true)`) of: `require(vault != address(0), ZeroAddress());`\n+        assert(true);\n         require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());\n         require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());\n \n",
+    "id": "19",
+    "name": "mutants/19/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -243,7 +243,8 @@\n      * @param vault The vault address to register\n      */\n     function registerVault(address vault) external onlyOwner {\n-        require(vault != address(0), ZeroAddress());\n+        /// RequireMutation(`vault != address(0)` |==> `false`) of: `require(vault != address(0), ZeroAddress());`\n+        require(false, ZeroAddress());\n         require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());\n         require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());\n \n",
+    "id": "20",
+    "name": "mutants/20/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -244,7 +244,8 @@\n      */\n     function registerVault(address vault) external onlyOwner {\n         require(vault != address(0), ZeroAddress());\n-        require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());\n+        /// RequireMutation(`!CFBSLib.fetch().vaults[vault]` |==> `true`) of: `require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());`\n+        require(true, VaultAlreadyRegistered());\n         require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());\n \n         CFBSLib.fetch().vaults[vault] = true;\n",
+    "id": "21",
+    "name": "mutants/21/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -245,7 +245,8 @@\n     function registerVault(address vault) external onlyOwner {\n         require(vault != address(0), ZeroAddress());\n         require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());\n-        require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());\n+        /// RequireMutation(`IUpgradeableVault(vault).factory() == address(this)` |==> `false`) of: `require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());`\n+        require(false, InvalidImplementation());\n \n         CFBSLib.fetch().vaults[vault] = true;\n \n",
+    "id": "22",
+    "name": "mutants/22/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "AssignmentMutation",
+    "diff": "--- original\n+++ mutant\n@@ -247,7 +247,8 @@\n         require(!CFBSLib.fetch().vaults[vault], VaultAlreadyRegistered());\n         require(IUpgradeableVault(vault).factory() == address(this), InvalidImplementation());\n \n-        CFBSLib.fetch().vaults[vault] = true;\n+        /// AssignmentMutation(`true` |==> `false`) of: `CFBSLib.fetch().vaults[vault] = true;`\n+        CFBSLib.fetch().vaults[vault] = false;\n \n         emit VaultRegistered(vault);\n     }\n",
+    "id": "23",
+    "name": "mutants/23/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -259,7 +259,8 @@\n      * @param data Custom data to pass to the new implementation's upgrade function\n      */\n     function _upgrade(address vault, uint64 newVersion, bytes calldata data) internal {\n-        require(isRegisteredVault(vault), NotRegisteredVault());\n+        /// RequireMutation(`isRegisteredVault(vault)` |==> `false`) of: `require(isRegisteredVault(vault), NotRegisteredVault());`\n+        require(false, NotRegisteredVault());\n         require(msg.sender == OwnableUpgradeable(vault).owner(), NotOwner());\n \n         uint64 currentVaultVersion = IUpgradeableVault(vault).version();\n",
+    "id": "24",
+    "name": "mutants/24/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -264,7 +264,8 @@\n \n         uint64 currentVaultVersion = IUpgradeableVault(vault).version();\n \n-        require(newVersion > currentVaultVersion, OldVersion());\n+        /// RequireMutation(`newVersion > currentVaultVersion` |==> `true`) of: `require(newVersion > currentVaultVersion, OldVersion());`\n+        require(true, OldVersion());\n         require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n         require(!isBlocked(newVersion), ImplementationBlocked());\n \n",
+    "id": "25",
+    "name": "mutants/25/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -264,7 +264,8 @@\n \n         uint64 currentVaultVersion = IUpgradeableVault(vault).version();\n \n-        require(newVersion > currentVaultVersion, OldVersion());\n+        /// RequireMutation(`newVersion > currentVaultVersion` |==> `false`) of: `require(newVersion > currentVaultVersion, OldVersion());`\n+        require(false, OldVersion());\n         require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n         require(!isBlocked(newVersion), ImplementationBlocked());\n \n",
+    "id": "26",
+    "name": "mutants/26/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -265,7 +265,8 @@\n         uint64 currentVaultVersion = IUpgradeableVault(vault).version();\n \n         require(newVersion > currentVaultVersion, OldVersion());\n-        require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n+        /// DeleteExpressionMutation(`require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate())` |==> `assert(true)`) of: `require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());`\n+        assert(true);\n         require(!isBlocked(newVersion), ImplementationBlocked());\n \n         IVaultProxy(vault)\n",
+    "id": "27",
+    "name": "mutants/27/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -265,7 +265,8 @@\n         uint64 currentVaultVersion = IUpgradeableVault(vault).version();\n \n         require(newVersion > currentVaultVersion, OldVersion());\n-        require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n+        /// RequireMutation(`isMigratable(currentVaultVersion, newVersion)` |==> `false`) of: `require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());`\n+        require(false, CanNotMigrate());\n         require(!isBlocked(newVersion), ImplementationBlocked());\n \n         IVaultProxy(vault)\n",
+    "id": "28",
+    "name": "mutants/28/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -266,7 +266,8 @@\n \n         require(newVersion > currentVaultVersion, OldVersion());\n         require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n-        require(!isBlocked(newVersion), ImplementationBlocked());\n+        /// RequireMutation(`!isBlocked(newVersion)` |==> `true`) of: `require(!isBlocked(newVersion), ImplementationBlocked());`\n+        require(true, ImplementationBlocked());\n \n         IVaultProxy(vault)\n             .upgradeToAndCall(\n",
+    "id": "29",
+    "name": "mutants/29/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -266,7 +266,8 @@\n \n         require(newVersion > currentVaultVersion, OldVersion());\n         require(isMigratable(currentVaultVersion, newVersion), CanNotMigrate());\n-        require(!isBlocked(newVersion), ImplementationBlocked());\n+        /// RequireMutation(`!isBlocked(newVersion)` |==> `false`) of: `require(!isBlocked(newVersion), ImplementationBlocked());`\n+        require(false, ImplementationBlocked());\n \n         IVaultProxy(vault)\n             .upgradeToAndCall(\n",
+    "id": "30",
+    "name": "mutants/30/src/factory/ConcreteFactory.sol",
+    "original": "src/factory/ConcreteFactory.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  }
+]

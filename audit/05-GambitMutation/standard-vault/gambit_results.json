@@ -1,0 +1,402 @@
+[
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -96,7 +96,8 @@\n         // delegatecall allocate module\n         bytes memory delegateData = abi.encodeWithSelector(IAllocateModule.allocateFunds.selector, data);\n         allocateModule().functionDelegateCall(delegateData);\n-        require(IERC20(asset()).balanceOf(address(this)) >= _lockedAssets(), InsufficientBalance());\n+        /// RequireMutation(`IERC20(asset()).balanceOf(address(this)) >= _lockedAssets()` |==> `false`) of: `require(IERC20(asset()).balanceOf(address(this)) >= _lockedAssets(), InsufficientBalance());`\n+        require(false, InsufficientBalance());\n     }\n \n     /// @inheritdoc IConcreteStandardVaultImpl\n",
+    "id": "1",
+    "name": "mutants/1/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -191,7 +191,8 @@\n         withYieldAccrual\n         returns (uint256)\n     {\n-        require(receiver != address(0), InvalidReceiver());\n+        /// RequireMutation(`receiver != address(0)` |==> `true`) of: `require(receiver != address(0), InvalidReceiver());`\n+        require(true, InvalidReceiver());\n \n         Hooks memory h = SVLib.fetch().hooks;\n         uint256 totalAssetsBeforeDeposit = cachedTotalAssets();\n",
+    "id": "2",
+    "name": "mutants/2/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -197,7 +197,8 @@\n         uint256 totalAssetsBeforeDeposit = cachedTotalAssets();\n         // invoke pre-deposit hook if enabled\n         if (h.checkIsValid(HooksLib.PRE_DEPOSIT)) {\n-            h.preDeposit(_msgSender(), assets, receiver, totalAssetsBeforeDeposit);\n+            /// DeleteExpressionMutation(`h.preDeposit(_msgSender(), assets, receiver, totalAssetsBeforeDeposit)` |==> `assert(true)`) of: `h.preDeposit(_msgSender(), assets, receiver, totalAssetsBeforeDeposit);`\n+            assert(true);\n         }\n \n         // deposit assets\n",
+    "id": "3",
+    "name": "mutants/3/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -202,7 +202,8 @@\n \n         // deposit assets\n         uint256 maxAssets = maxDeposit(receiver);\n-        if (assets > maxAssets) {\n+        /// IfStatementMutation(`assets > maxAssets` |==> `true`) of: `if (assets > maxAssets) {`\n+        if (true) {\n             revert ERC4626ExceededMaxDeposit(receiver, assets, maxAssets);\n         }\n \n",
+    "id": "4",
+    "name": "mutants/4/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -210,7 +210,8 @@\n \n         (uint256 maxDepositAmount, uint256 minDepositAmount) = getDepositLimits();\n         require(\n-            assets + totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,\n+            /// BinaryOpMutation(`+` |==> `*`) of: `assets + totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,`\n+            assets*totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,\n             AssetAmountOutOfBounds(msg.sender, assets, minDepositAmount, maxDepositAmount)\n         );\n \n",
+    "id": "5",
+    "name": "mutants/5/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -251,7 +251,8 @@\n \n         (uint256 maxDepositAmount, uint256 minDepositAmount) = getDepositLimits();\n         require(\n-            assets + totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,\n+            /// BinaryOpMutation(`+` |==> `/`) of: `assets + totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,`\n+            assets/totalAssetsBeforeDeposit <= maxDepositAmount && assets >= minDepositAmount,\n             AssetAmountOutOfBounds(_msgSender(), assets, minDepositAmount, maxDepositAmount)\n         );\n \n",
+    "id": "6",
+    "name": "mutants/6/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -276,7 +276,8 @@\n         withYieldAccrual\n         returns (uint256)\n     {\n-        require(receiver != address(0), InvalidReceiver());\n+        /// DeleteExpressionMutation(`require(receiver != address(0), InvalidReceiver())` |==> `assert(true)`) of: `require(receiver != address(0), InvalidReceiver());`\n+        assert(true);\n \n         Hooks memory h = SVLib.fetch().hooks;\n         uint256 totalAssetsBeforeWithdrawal = cachedTotalAssets();\n",
+    "id": "7",
+    "name": "mutants/7/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -276,7 +276,8 @@\n         withYieldAccrual\n         returns (uint256)\n     {\n-        require(receiver != address(0), InvalidReceiver());\n+        /// RequireMutation(`receiver != address(0)` |==> `true`) of: `require(receiver != address(0), InvalidReceiver());`\n+        require(true, InvalidReceiver());\n \n         Hooks memory h = SVLib.fetch().hooks;\n         uint256 totalAssetsBeforeWithdrawal = cachedTotalAssets();\n",
+    "id": "8",
+    "name": "mutants/8/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -276,7 +276,8 @@\n         withYieldAccrual\n         returns (uint256)\n     {\n-        require(receiver != address(0), InvalidReceiver());\n+        /// RequireMutation(`receiver != address(0)` |==> `false`) of: `require(receiver != address(0), InvalidReceiver());`\n+        require(false, InvalidReceiver());\n \n         Hooks memory h = SVLib.fetch().hooks;\n         uint256 totalAssetsBeforeWithdrawal = cachedTotalAssets();\n",
+    "id": "9",
+    "name": "mutants/9/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -291,7 +291,8 @@\n             balanceOf(owner).calcConvertToAssets(totalSupply_, totalAssetsBeforeWithdrawal, Math.Rounding.Floor, false);\n \n         uint256 shares = assets.calcConvertToShares(totalSupply_, totalAssetsBeforeWithdrawal, Math.Rounding.Ceil, true);\n-        if (assets > maxAssets || _executeWithdraw(_msgSender(), receiver, owner, assets, shares) < assets) {\n+        /// SwapArgumentsOperatorMutation(`_executeWithdraw(_msgSender(), receiver, owner, assets, shares) < assets` |==> `assets < _executeWithdraw(_msgSender(), receiver, owner, assets, shares)`) of: `if (assets > maxAssets || _executeWithdraw(_msgSender(), receiver, owner, assets, shares) < assets) {`\n+        if (assets > maxAssets || assets < _executeWithdraw(_msgSender(), receiver, owner, assets, shares)) {\n             revert ERC4626ExceededMaxWithdraw(owner, assets, maxAssets);\n         }\n \n",
+    "id": "10",
+    "name": "mutants/10/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -302,7 +302,8 @@\n         );\n \n         // invoke post-withdraw hook if enabled\n-        if (h.checkIsValid(HooksLib.POST_WITHDRAW)) {\n+        /// IfStatementMutation(`h.checkIsValid(HooksLib.POST_WITHDRAW)` |==> `true`) of: `if (h.checkIsValid(HooksLib.POST_WITHDRAW)) {`\n+        if (true) {\n             h.postWithdraw(_msgSender(), assets, shares, receiver, cachedTotalAssets());\n         }\n \n",
+    "id": "11",
+    "name": "mutants/11/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "RequireMutation",
+    "diff": "--- original\n+++ mutant\n@@ -584,7 +584,8 @@\n         require(initialVaultManager != address(0), InvalidInitialVaultManager());\n \n         require(bytes(name).length > 0, InvalidName());\n-        require(bytes(symbol).length > 0, InvalidSymbol());\n+        /// RequireMutation(`bytes(symbol).length > 0` |==> `false`) of: `require(bytes(symbol).length > 0, InvalidSymbol());`\n+        require(false, InvalidSymbol());\n \n         __ERC20_init_unchained(name, symbol);\n         __ERC4626_init_unchained(IERC20(asset));\n",
+    "id": "12",
+    "name": "mutants/12/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -584,7 +584,8 @@\n         require(initialVaultManager != address(0), InvalidInitialVaultManager());\n \n         require(bytes(name).length > 0, InvalidName());\n-        require(bytes(symbol).length > 0, InvalidSymbol());\n+        /// SwapArgumentsOperatorMutation(`bytes(symbol).length > 0` |==> `0 > bytes(symbol).length`) of: `require(bytes(symbol).length > 0, InvalidSymbol());`\n+        require(0 > bytes(symbol).length, InvalidSymbol());\n \n         __ERC20_init_unchained(name, symbol);\n         __ERC4626_init_unchained(IERC20(asset));\n",
+    "id": "13",
+    "name": "mutants/13/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -633,7 +633,8 @@\n \n                 // update the strategy allocated amount only if there is yield or loss, otherwise it's the same amount as when we called `allocate()`.\n                 // we do update the lastTotalAssets after netting the yield and loss\n-                if (positiveYield != 0 || loss != 0) {\n+                /// IfStatementMutation(`positiveYield != 0 || loss != 0` |==> `false`) of: `if (positiveYield != 0 || loss != 0) {`\n+                if (false) {\n                     $.strategyData[strategies[i]].allocated = strategyTotalAllocatedValue.toUint120();\n \n                     totalPositiveYield += positiveYield;\n",
+    "id": "14",
+    "name": "mutants/14/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -627,7 +627,8 @@\n             address[] memory strategies = $.strategies.values();\n             uint256 strategiesCounter = strategies.length;\n \n-            for (uint256 i; i < strategiesCounter; ++i) {\n+            /// SwapArgumentsOperatorMutation(`i < strategiesCounter` |==> `strategiesCounter < i`) of: `for (uint256 i; i < strategiesCounter; ++i) {`\n+            for (uint256 i; strategiesCounter < i; ++i) {\n                 (uint256 positiveYield, uint256 loss, uint256 strategyTotalAllocatedValue) =\n                     _previewStrategyYield(strategies[i]);\n \n",
+    "id": "15",
+    "name": "mutants/15/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -627,7 +627,8 @@\n             address[] memory strategies = $.strategies.values();\n             uint256 strategiesCounter = strategies.length;\n \n-            for (uint256 i; i < strategiesCounter; ++i) {\n+            /// DeleteExpressionMutation(`++i` |==> `assert(true)`) of: `for (uint256 i; i < strategiesCounter; ++i) {`\n+            for (uint256 i; i < strategiesCounter; assert(true)) {\n                 (uint256 positiveYield, uint256 loss, uint256 strategyTotalAllocatedValue) =\n                     _previewStrategyYield(strategies[i]);\n \n",
+    "id": "16",
+    "name": "mutants/16/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -646,7 +646,8 @@\n \n         CachedVaultStateLib.ConcreteCachedVaultStateStorage storage $cached = CachedVaultStateLib.fetch();\n \n-        uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;\n+        /// BinaryOpMutation(`-` |==> `*`) of: `uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield*totalNegativeYield;\n         // update the lastTotalAssets\n         $cached.cachedTotalAssets = totalAssetsCached;\n \n",
+    "id": "17",
+    "name": "mutants/17/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -646,7 +646,8 @@\n \n         CachedVaultStateLib.ConcreteCachedVaultStateStorage storage $cached = CachedVaultStateLib.fetch();\n \n-        uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;\n+        /// SwapArgumentsOperatorMutation(`$cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield` |==> `totalNegativeYield - $cached.cachedTotalAssets + totalPositiveYield`) of: `uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = totalNegativeYield - $cached.cachedTotalAssets + totalPositiveYield;\n         // update the lastTotalAssets\n         $cached.cachedTotalAssets = totalAssetsCached;\n \n",
+    "id": "18",
+    "name": "mutants/18/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -646,7 +646,8 @@\n \n         CachedVaultStateLib.ConcreteCachedVaultStateStorage storage $cached = CachedVaultStateLib.fetch();\n \n-        uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;\n+        /// BinaryOpMutation(`+` |==> `-`) of: `uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = $cached.cachedTotalAssets-totalPositiveYield - totalNegativeYield;\n         // update the lastTotalAssets\n         $cached.cachedTotalAssets = totalAssetsCached;\n \n",
+    "id": "19",
+    "name": "mutants/19/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -646,7 +646,8 @@\n \n         CachedVaultStateLib.ConcreteCachedVaultStateStorage storage $cached = CachedVaultStateLib.fetch();\n \n-        uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;\n+        /// BinaryOpMutation(`+` |==> `%`) of: `uint256 totalAssetsCached = $cached.cachedTotalAssets + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = $cached.cachedTotalAssets%totalPositiveYield - totalNegativeYield;\n         // update the lastTotalAssets\n         $cached.cachedTotalAssets = totalAssetsCached;\n \n",
+    "id": "20",
+    "name": "mutants/20/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -690,7 +690,8 @@\n \n         uint256 floatingFunds = IERC20(asset()).balanceOf(address(this));\n         uint256 lockedAssets = _lockedAssets();\n-        uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds - lockedAssets : 0;\n+        /// BinaryOpMutation(`-` |==> `/`) of: `uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds - lockedAssets : 0;`\n+        uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds/lockedAssets : 0;\n         if (totalWithdrawableAmount < assets) {\n             address[] memory deallocationOrder = $.deallocationOrder;\n             uint256 strategiesCounter = deallocationOrder.length;\n",
+    "id": "21",
+    "name": "mutants/21/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -690,7 +690,8 @@\n \n         uint256 floatingFunds = IERC20(asset()).balanceOf(address(this));\n         uint256 lockedAssets = _lockedAssets();\n-        uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds - lockedAssets : 0;\n+        /// SwapArgumentsOperatorMutation(`floatingFunds - lockedAssets` |==> `lockedAssets - floatingFunds`) of: `uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds - lockedAssets : 0;`\n+        uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? lockedAssets - floatingFunds : 0;\n         if (totalWithdrawableAmount < assets) {\n             address[] memory deallocationOrder = $.deallocationOrder;\n             uint256 strategiesCounter = deallocationOrder.length;\n",
+    "id": "22",
+    "name": "mutants/22/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -691,7 +691,8 @@\n         uint256 floatingFunds = IERC20(asset()).balanceOf(address(this));\n         uint256 lockedAssets = _lockedAssets();\n         uint256 totalWithdrawableAmount = floatingFunds >= lockedAssets ? floatingFunds - lockedAssets : 0;\n-        if (totalWithdrawableAmount < assets) {\n+        /// IfStatementMutation(`totalWithdrawableAmount < assets` |==> `false`) of: `if (totalWithdrawableAmount < assets) {`\n+        if (false) {\n             address[] memory deallocationOrder = $.deallocationOrder;\n             uint256 strategiesCounter = deallocationOrder.length;\n \n",
+    "id": "23",
+    "name": "mutants/23/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -703,7 +703,8 @@\n                 ) continue;\n \n                 unchecked {\n-                    desiredAssets = assets - totalWithdrawableAmount;\n+                    /// BinaryOpMutation(`-` |==> `/`) of: `desiredAssets = assets - totalWithdrawableAmount;`\n+                    desiredAssets = assets/totalWithdrawableAmount;\n                 }\n \n                 uint256 withdrawableAmountFromStrategy = IStrategyTemplate(deallocationOrder[i]).maxWithdraw();\n",
+    "id": "24",
+    "name": "mutants/24/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -710,7 +710,8 @@\n                 uint256 withdrawAmount =\n                     (withdrawableAmountFromStrategy >= desiredAssets) ? desiredAssets : withdrawableAmountFromStrategy;\n \n-                if (withdrawAmount > 0) {\n+                /// SwapArgumentsOperatorMutation(`withdrawAmount > 0` |==> `0 > withdrawAmount`) of: `if (withdrawAmount > 0) {`\n+                if (0 > withdrawAmount) {\n                     // Actually withdraw from the strategy\n                     uint256 actualWithdrawn = IStrategyTemplate(deallocationOrder[i]).onWithdraw(withdrawAmount);\n \n",
+    "id": "25",
+    "name": "mutants/25/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -734,7 +734,8 @@\n         virtual\n         override\n     {\n-        if (caller != owner) {\n+        /// IfStatementMutation(`caller != owner` |==> `false`) of: `if (caller != owner) {`\n+        if (false) {\n             _spendAllowance(owner, caller, shares);\n         }\n \n",
+    "id": "26",
+    "name": "mutants/26/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -745,7 +745,8 @@\n         // Conclusion: we need to do the transfer after the burn so that any reentrancy would happen after the\n         // shares are burned and after the assets are transferred, which is a valid state.\n \n-        CachedVaultStateLib.fetch().cachedTotalAssets -= assets;\n+        /// DeleteExpressionMutation(`CachedVaultStateLib.fetch().cachedTotalAssets -= assets` |==> `assert(true)`) of: `CachedVaultStateLib.fetch().cachedTotalAssets -= assets;`\n+        assert(true);\n         _burn(owner, shares);\n         SafeERC20.safeTransfer(IERC20(asset()), receiver, assets);\n \n",
+    "id": "27",
+    "name": "mutants/27/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -746,7 +746,8 @@\n         // shares are burned and after the assets are transferred, which is a valid state.\n \n         CachedVaultStateLib.fetch().cachedTotalAssets -= assets;\n-        _burn(owner, shares);\n+        /// DeleteExpressionMutation(`_burn(owner, shares)` |==> `assert(true)`) of: `_burn(owner, shares);`\n+        assert(true);\n         SafeERC20.safeTransfer(IERC20(asset()), receiver, assets);\n \n         emit Withdraw(caller, receiver, owner, assets, shares);\n",
+    "id": "28",
+    "name": "mutants/28/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -823,7 +823,8 @@\n         (uint256 totalPositiveYield, uint256 totalNegativeYield) = _previewYieldNoFees();\n \n         uint256 totalSupplyCached = totalSupply();\n-        uint256 totalAssetsCached = cachedTotalAssets() + totalPositiveYield - totalNegativeYield;\n+        /// BinaryOpMutation(`-` |==> `*`) of: `uint256 totalAssetsCached = cachedTotalAssets() + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = cachedTotalAssets() + totalPositiveYield*totalNegativeYield;\n \n         (uint256 managementFeeShares,) = previewManagementFee(totalAssetsCached);\n         totalSupplyCached += managementFeeShares;\n",
+    "id": "29",
+    "name": "mutants/29/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -823,7 +823,8 @@\n         (uint256 totalPositiveYield, uint256 totalNegativeYield) = _previewYieldNoFees();\n \n         uint256 totalSupplyCached = totalSupply();\n-        uint256 totalAssetsCached = cachedTotalAssets() + totalPositiveYield - totalNegativeYield;\n+        /// BinaryOpMutation(`+` |==> `/`) of: `uint256 totalAssetsCached = cachedTotalAssets() + totalPositiveYield - totalNegativeYield;`\n+        uint256 totalAssetsCached = cachedTotalAssets()/totalPositiveYield - totalNegativeYield;\n \n         (uint256 managementFeeShares,) = previewManagementFee(totalAssetsCached);\n         totalSupplyCached += managementFeeShares;\n",
+    "id": "30",
+    "name": "mutants/30/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "DeleteExpressionMutation",
+    "diff": "--- original\n+++ mutant\n@@ -853,7 +853,8 @@\n             (uint256 positiveYield, uint256 loss,) = _previewStrategyYield(strategies[i]);\n \n             if (positiveYield != 0 || loss != 0) {\n-                totalPositiveYield += positiveYield;\n+                /// DeleteExpressionMutation(`totalPositiveYield += positiveYield` |==> `assert(true)`) of: `totalPositiveYield += positiveYield;`\n+                assert(true);\n                 totalNegativeYield += loss;\n             }\n         }\n",
+    "id": "31",
+    "name": "mutants/31/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -849,7 +849,8 @@\n         address[] memory strategies = SVLib.fetch().strategies.values();\n         uint256 strategiesCounter = strategies.length;\n \n-        for (uint256 i; i < strategiesCounter; ++i) {\n+        /// SwapArgumentsOperatorMutation(`i < strategiesCounter` |==> `strategiesCounter < i`) of: `for (uint256 i; i < strategiesCounter; ++i) {`\n+        for (uint256 i; strategiesCounter < i; ++i) {\n             (uint256 positiveYield, uint256 loss,) = _previewStrategyYield(strategies[i]);\n \n             if (positiveYield != 0 || loss != 0) {\n",
+    "id": "32",
+    "name": "mutants/32/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "IfStatementMutation",
+    "diff": "--- original\n+++ mutant\n@@ -873,7 +873,8 @@\n \n         uint120 strategyAllocatedAmount = $.strategyData[strategy].allocated;\n \n-        if ($.strategyData[strategy].status != IConcreteStandardVaultImpl.StrategyStatus.Active) {\n+        /// IfStatementMutation(`$.strategyData[strategy].status != IConcreteStandardVaultImpl.StrategyStatus.Active` |==> `true`) of: `if ($.strategyData[strategy].status != IConcreteStandardVaultImpl.StrategyStatus.Active) {`\n+        if (true) {\n             return (0, 0, 0);\n         }\n \n",
+    "id": "33",
+    "name": "mutants/33/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -886,7 +886,8 @@\n         if (currentTotalAllocatedValue == strategyAllocatedAmount) {\n             return (yield, loss, currentTotalAllocatedValue);\n         } else if (currentTotalAllocatedValue > strategyAllocatedAmount) {\n-            yield = currentTotalAllocatedValue - strategyAllocatedAmount;\n+            /// BinaryOpMutation(`-` |==> `+`) of: `yield = currentTotalAllocatedValue - strategyAllocatedAmount;`\n+            yield = currentTotalAllocatedValue+strategyAllocatedAmount;\n         } else {\n             loss = strategyAllocatedAmount - currentTotalAllocatedValue;\n         }\n",
+    "id": "34",
+    "name": "mutants/34/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -886,7 +886,8 @@\n         if (currentTotalAllocatedValue == strategyAllocatedAmount) {\n             return (yield, loss, currentTotalAllocatedValue);\n         } else if (currentTotalAllocatedValue > strategyAllocatedAmount) {\n-            yield = currentTotalAllocatedValue - strategyAllocatedAmount;\n+            /// BinaryOpMutation(`-` |==> `%`) of: `yield = currentTotalAllocatedValue - strategyAllocatedAmount;`\n+            yield = currentTotalAllocatedValue%strategyAllocatedAmount;\n         } else {\n             loss = strategyAllocatedAmount - currentTotalAllocatedValue;\n         }\n",
+    "id": "35",
+    "name": "mutants/35/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -914,7 +914,8 @@\n \n         if (currentTime == lastAccrual) return (0, 0);\n \n-        uint256 timeElapsed = currentTime - lastAccrual;\n+        /// BinaryOpMutation(`-` |==> `**`) of: `uint256 timeElapsed = currentTime - lastAccrual;`\n+        uint256 timeElapsed = currentTime**lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n         uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n         feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n",
+    "id": "36",
+    "name": "mutants/36/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -916,7 +916,8 @@\n \n         uint256 timeElapsed = currentTime - lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n-        uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n+        /// BinaryOpMutation(`/` |==> `%`) of: `uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;`\n+        uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee)%ConstantsLib.BASIS_POINTS_DENOMINATOR;\n         feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n \n         if (feeAmount == 0) return (0, 0);\n",
+    "id": "37",
+    "name": "mutants/37/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "AssignmentMutation",
+    "diff": "--- original\n+++ mutant\n@@ -917,7 +917,8 @@\n         uint256 timeElapsed = currentTime - lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n         uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n-        feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n+        /// AssignmentMutation(`(annualFeeAmount * timeElapsed) / (365 days)` |==> `1`) of: `feeAmount = (annualFeeAmount * timeElapsed) / (365 days);`\n+        feeAmount = 1;\n \n         if (feeAmount == 0) return (0, 0);\n \n",
+    "id": "38",
+    "name": "mutants/38/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -917,7 +917,8 @@\n         uint256 timeElapsed = currentTime - lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n         uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n-        feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n+        /// BinaryOpMutation(`/` |==> `-`) of: `feeAmount = (annualFeeAmount * timeElapsed) / (365 days);`\n+        feeAmount = (annualFeeAmount * timeElapsed)-(365 days);\n \n         if (feeAmount == 0) return (0, 0);\n \n",
+    "id": "39",
+    "name": "mutants/39/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -917,7 +917,8 @@\n         uint256 timeElapsed = currentTime - lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n         uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n-        feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n+        /// BinaryOpMutation(`*` |==> `-`) of: `feeAmount = (annualFeeAmount * timeElapsed) / (365 days);`\n+        feeAmount = (annualFeeAmount-timeElapsed) / (365 days);\n \n         if (feeAmount == 0) return (0, 0);\n \n",
+    "id": "40",
+    "name": "mutants/40/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -917,7 +917,8 @@\n         uint256 timeElapsed = currentTime - lastAccrual;\n         // management fee is calculated on total vault AUM(after yield accrual)\n         uint256 annualFeeAmount = (_lastTotalAssets * $.managementFee) / ConstantsLib.BASIS_POINTS_DENOMINATOR;\n-        feeAmount = (annualFeeAmount * timeElapsed) / (365 days);\n+        /// BinaryOpMutation(`*` |==> `**`) of: `feeAmount = (annualFeeAmount * timeElapsed) / (365 days);`\n+        feeAmount = (annualFeeAmount**timeElapsed) / (365 days);\n \n         if (feeAmount == 0) return (0, 0);\n \n",
+    "id": "41",
+    "name": "mutants/41/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -922,7 +922,8 @@\n         if (feeAmount == 0) return (0, 0);\n \n         // sanity check - clamp the fee amount to the last total assets\n-        if (feeAmount > _lastTotalAssets) {\n+        /// SwapArgumentsOperatorMutation(`feeAmount > _lastTotalAssets` |==> `_lastTotalAssets > feeAmount`) of: `if (feeAmount > _lastTotalAssets) {`\n+        if (_lastTotalAssets > feeAmount) {\n             feeAmount = _lastTotalAssets;\n         }\n \n",
+    "id": "42",
+    "name": "mutants/42/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -928,7 +928,8 @@\n \n         // convert fee amount to shares using total assets net of the fee to prevent dilution. of the fee amount\n         feeShares =\n-            feeAmount.calcConvertToShares(totalSupply(), _lastTotalAssets - feeAmount, Math.Rounding.Floor, false);\n+            /// BinaryOpMutation(`-` |==> `%`) of: `feeAmount.calcConvertToShares(totalSupply(), _lastTotalAssets - feeAmount, Math.Rounding.Floor, false);`\n+            feeAmount.calcConvertToShares(totalSupply(), _lastTotalAssets%feeAmount, Math.Rounding.Floor, false);\n \n         return (feeShares, feeAmount);\n     }\n",
+    "id": "43",
+    "name": "mutants/43/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -951,7 +951,8 @@\n \n         if ($.performanceFee == 0 || (loss >= positiveYield)) return (0, 0);\n \n-        uint256 netPositiveYield = positiveYield - loss;\n+        /// BinaryOpMutation(`-` |==> `%`) of: `uint256 netPositiveYield = positiveYield - loss;`\n+        uint256 netPositiveYield = positiveYield%loss;\n         uint256 feeAmount = Math.mulDiv(netPositiveYield, $.performanceFee, ConstantsLib.BASIS_POINTS_DENOMINATOR);\n \n         if (feeAmount == 0) return (0, 0);\n",
+    "id": "44",
+    "name": "mutants/44/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -951,7 +951,8 @@\n \n         if ($.performanceFee == 0 || (loss >= positiveYield)) return (0, 0);\n \n-        uint256 netPositiveYield = positiveYield - loss;\n+        /// BinaryOpMutation(`-` |==> `**`) of: `uint256 netPositiveYield = positiveYield - loss;`\n+        uint256 netPositiveYield = positiveYield**loss;\n         uint256 feeAmount = Math.mulDiv(netPositiveYield, $.performanceFee, ConstantsLib.BASIS_POINTS_DENOMINATOR);\n \n         if (feeAmount == 0) return (0, 0);\n",
+    "id": "45",
+    "name": "mutants/45/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "SwapArgumentsOperatorMutation",
+    "diff": "--- original\n+++ mutant\n@@ -951,7 +951,8 @@\n \n         if ($.performanceFee == 0 || (loss >= positiveYield)) return (0, 0);\n \n-        uint256 netPositiveYield = positiveYield - loss;\n+        /// SwapArgumentsOperatorMutation(`positiveYield - loss` |==> `loss - positiveYield`) of: `uint256 netPositiveYield = positiveYield - loss;`\n+        uint256 netPositiveYield = loss - positiveYield;\n         uint256 feeAmount = Math.mulDiv(netPositiveYield, $.performanceFee, ConstantsLib.BASIS_POINTS_DENOMINATOR);\n \n         if (feeAmount == 0) return (0, 0);\n",
+    "id": "46",
+    "name": "mutants/46/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "AssignmentMutation",
+    "diff": "--- original\n+++ mutant\n@@ -1014,7 +1014,8 @@\n                 if (totalWithdrawableAmount >= requestedAssets) break;\n             }\n         } else {\n-            totalWithdrawableAmount = requestedAssets;\n+            /// AssignmentMutation(`requestedAssets` |==> `0`) of: `totalWithdrawableAmount = requestedAssets;`\n+            totalWithdrawableAmount = 0;\n         }\n \n         return totalWithdrawableAmount;\n",
+    "id": "47",
+    "name": "mutants/47/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -1002,7 +1002,8 @@\n \n                 uint256 desiredAssets;\n                 unchecked {\n-                    desiredAssets = requestedAssets - totalWithdrawableAmount;\n+                    /// BinaryOpMutation(`-` |==> `*`) of: `desiredAssets = requestedAssets - totalWithdrawableAmount;`\n+                    desiredAssets = requestedAssets*totalWithdrawableAmount;\n                 }\n \n                 uint256 withdrawableAmountFromStrategy = IStrategyTemplate(deallocationOrder[i]).maxWithdraw();\n",
+    "id": "48",
+    "name": "mutants/48/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -1032,7 +1032,8 @@\n     function _convertToShares(uint256 assets, Math.Rounding rounding) internal view virtual override returns (uint256) {\n         (uint256 totalPositiveYield, uint256 totalNegativeYield) = _previewYieldNoFees();\n         return assets.calcConvertToShares(\n-            totalSupply(), cachedTotalAssets() + totalPositiveYield - totalNegativeYield, rounding, false\n+            /// BinaryOpMutation(`-` |==> `/`) of: `totalSupply(), cachedTotalAssets() + totalPositiveYield - totalNegativeYield, rounding, false`\n+            totalSupply(), cachedTotalAssets() + totalPositiveYield/totalNegativeYield, rounding, false\n         );\n     }\n \n",
+    "id": "49",
+    "name": "mutants/49/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  },
+  {
+    "description": "BinaryOpMutation",
+    "diff": "--- original\n+++ mutant\n@@ -1048,7 +1048,8 @@\n     function _convertToAssets(uint256 shares, Math.Rounding rounding) internal view virtual override returns (uint256) {\n         (uint256 totalPositiveYield, uint256 totalNegativeYield) = _previewYieldNoFees();\n         return shares.calcConvertToAssets(\n-            totalSupply(), cachedTotalAssets() + totalPositiveYield - totalNegativeYield, rounding, false\n+            /// BinaryOpMutation(`-` |==> `+`) of: `totalSupply(), cachedTotalAssets() + totalPositiveYield - totalNegativeYield, rounding, false`\n+            totalSupply(), cachedTotalAssets() + totalPositiveYield+totalNegativeYield, rounding, false\n         );\n     }\n \n",
+    "id": "50",
+    "name": "mutants/50/src/implementation/ConcreteStandardVaultImpl.sol",
+    "original": "src/implementation/ConcreteStandardVaultImpl.sol",
+    "sourceroot": "/home/dok/web3/concrete-earn-v2-bug-bounty"
+  }
+]
